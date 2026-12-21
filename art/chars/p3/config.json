@@ -1,0 +1,172 @@
+{
+  "cols": 5,
+  "frame": [
+    64,
+    64
+  ],
+  "feet_offset": [
+    0,
+    -28
+  ],
+  "scale": 3.0,
+  "body_w": 17,
+  "body_h": 126,
+  "crouch_h": 84,
+  "special_dur": 0.55,
+  "special_a0": 0.16,
+  "proj_y": -84,
+  "proj_scale": 3.0,
+  "name": "赤焰",
+  "accent": "e24a3c",
+  "special_fx": "wave",
+  "special_sfx": "wave",
+  "anims": {
+    "idle": {
+      "frames": [
+        0,
+        1
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        6,
+        7
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "crouch": {
+      "frames": [
+        8
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "light1": {
+      "frames": [
+        9,
+        10,
+        11
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "light2": {
+      "frames": [
+        12,
+        13
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "light3": {
+      "frames": [
+        14,
+        15
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "heavy": {
+      "frames": [
+        16,
+        17,
+        18
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "special": {
+      "frames": [
+        19,
+        20,
+        21
+      ],
+      "fps": 9,
+      "loop": false
+    },
+    "block": {
+      "frames": [
+        22
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "hit": {
+      "frames": [
+        23
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "launch": {
+      "frames": [
+        24
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "ko": {
+      "frames": [
+        25
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "win": {
+      "frames": [
+        26,
+        27
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "sweep": {
+      "frames": [
+        28,
+        29,
+        30
+      ],
+      "fps": 14,
+      "loop": false
+    },
+    "air": {
+      "frames": [
+        31,
+        32
+      ],
+      "fps": 14,
+      "loop": false
+    },
+    "upper": {
+      "frames": [
+        33,
+        34,
+        35
+      ],
+      "fps": 14,
+      "loop": false
+    },
+    "spin": {
+      "frames": [
+        36,
+        37,
+        38
+      ],
+      "fps": 16,
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "size": [
+  640,
+  360
+ ],
+ "scene": [
+  1280,
+  360
+ ],
+ "start": [
+  0.12,
+  1
+ ],
+ "seed": 1,
+ "tones": "local",
+ "source": {
+  "kind": "brief"
+ },
+ "palette": {
+  "colors": [
+   3618615,
+   5921370,
+   8421504,
+   11053224,
+   13816530,
+   4408131,
+   7171437,
+   10132122,
+   13224393,
+   16316664
+  ],
+  "ramps": {
+   "r1": [
+    3618615,
+    5921370,
+    8421504,
+    11053224,
+    13816530
+   ],
+   "r2": [
+    4408131,
+    7171437,
+    10132122,
+    13224393,
+    16316664
+   ]
+  }
+ },
+ "planes": [
+  {
+   "name": "play",
+   "depth": 0,
+   "value": [
+    52,
+    77
+   ]
+  },
+  {
+   "name": "bg1",
+   "depth": 0.33,
+   "value": [
+    20,
+    60
+   ]
+  },
+  {
+   "name": "bg2",
+   "depth": 0.67,
+   "value": [
+    20,
+    60
+   ]
+  },
+  {
+   "name": "bg3",
+   "depth": 1,
+   "value": [
+    20,
+    60
+   ]
+  },
+  {
+   "name": "sky",
+   "depth": 1,
+   "value": [
+    20,
+    60
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "id": "ground",
+   "plane": "play",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0,
+     0.89,
+     1,
+     0.11
+    ]
+   },
+   "form": {
+    "kind": "flat"
+   },
+   "material": {
+    "ramp": "r1",
+    "body": 2,
+    "cast": "slab"
+   },
+   "tone": 8421504
+  },
+  {
+   "id": "a",
+   "plane": "play",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0.3,
+     0.55,
+     0.1,
+     0.34
+    ]
+   },
+   "form": {
+    "kind": "flat"
+   },
+   "material": {
+    "ramp": "r2",
+    "body": 2,
+    "cast": "form"
+   },
+   "tone": 10132122
+  }
+ ],
+ "light": {
+  "key": {
+   "azimuth": 120,
+   "elevation": 45,
+   "behind": false,
+   "color": 16777215,
+   "intensity": 1
+  },
+  "fill": {
+   "near": 0.4,
+   "far": 0.5
+  },
+  "haze": {
+   "color": 8423568,
+   "from": 0.2,
+   "to": 0.6
+  },
+  "lamps": [],
+  "mirrors": []
+ },
+ "motion": [],
+ "regions": [
+  {
+   "name": "ground",
+   "box": [
+    0,
+    0.89,
+    1,
+    0.11
+   ],
+   "shape": "ground"
+  },
+  {
+   "name": "a",
+   "box": [
+    0.3,
+    0.55,
+    0.1,
+    0.34
+   ],
+   "shape": "a"
+  }
+ ]
+}

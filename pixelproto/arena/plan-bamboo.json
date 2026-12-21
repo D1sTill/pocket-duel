@@ -1,0 +1,738 @@
+{
+ "version": 1,
+ "size": [
+  640,
+  360
+ ],
+ "scene": [
+  640,
+  360
+ ],
+ "seed": 37,
+ "tones": "local",
+ "start": [
+  0.5,
+  0.8
+ ],
+ "palette": {
+  "ramps": {
+   "skyDawn": [
+    3096660,
+    4940662,
+    8688268,
+    13351322,
+    15128763
+   ],
+   "bambFar": [
+    2241576,
+    3032118,
+    4216906,
+    5795936,
+    8032384
+   ],
+   "bambNear": [
+    1191960,
+    1719842,
+    2445868,
+    3500088,
+    5146696
+   ],
+   "leaf": [
+    1454114,
+    2511414,
+    3897932,
+    6266976,
+    9225330
+   ],
+   "earth": [
+    2637864,
+    3822642,
+    5139004,
+    6980688,
+    9084514
+   ],
+   "rock": [
+    3224634,
+    4606546,
+    6185837,
+    8028300,
+    10133675
+   ],
+   "sunWarm": [
+    12618304,
+    14855266,
+    16175244,
+    16771256,
+    16776688
+   ],
+   "wood": [
+    1971208,
+    3219982,
+    4402708,
+    6045728,
+    8149552
+   ]
+  }
+ },
+ "planes": [
+  {
+   "name": "play",
+   "depth": 0,
+   "value": [
+    24,
+    74
+   ]
+  },
+  {
+   "name": "bg1",
+   "depth": 0.4,
+   "value": [
+    20,
+    56
+   ]
+  },
+  {
+   "name": "bg2",
+   "depth": 0.7,
+   "value": [
+    16,
+    44
+   ]
+  },
+  {
+   "name": "sky",
+   "depth": 1,
+   "value": [
+    40,
+    70
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "id": "sky",
+   "plane": "sky",
+   "shape": {
+    "box": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "material": {
+    "ramp": "skyDawn",
+    "body": 3,
+    "cast": "none"
+   },
+   "role": "mass"
+  },
+  {
+   "id": "bf1",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.03,
+     0.05,
+     0.012,
+     0.95
+    ]
+   },
+   "material": {
+    "ramp": "bambFar",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bf2",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.09,
+     0,
+     0.009,
+     1
+    ]
+   },
+   "material": {
+    "ramp": "bambFar",
+    "body": 3,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bf3",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.17,
+     0.1,
+     0.014,
+     0.9
+    ]
+   },
+   "material": {
+    "ramp": "bambFar",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bf4",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.26,
+     0.02,
+     0.01,
+     0.98
+    ]
+   },
+   "material": {
+    "ramp": "bambFar",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bf5",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.35,
+     0.08,
+     0.013,
+     0.92
+    ]
+   },
+   "material": {
+    "ramp": "bambFar",
+    "body": 3,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bf6",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.47,
+     0,
+     0.009,
+     1
+    ]
+   },
+   "material": {
+    "ramp": "bambFar",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bf7",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.58,
+     0.06,
+     0.011,
+     0.94
+    ]
+   },
+   "material": {
+    "ramp": "bambFar",
+    "body": 3,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bf8",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.67,
+     0.03,
+     0.013,
+     0.97
+    ]
+   },
+   "material": {
+    "ramp": "bambFar",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bf9",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.76,
+     0.09,
+     0.01,
+     0.91
+    ]
+   },
+   "material": {
+    "ramp": "bambFar",
+    "body": 3,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bf10",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.88,
+     0.04,
+     0.012,
+     0.96
+    ]
+   },
+   "material": {
+    "ramp": "bambFar",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bf11",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.95,
+     0.07,
+     0.009,
+     0.93
+    ]
+   },
+   "material": {
+    "ramp": "bambFar",
+    "body": 3,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bfl1",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.05,
+     0.02,
+     0.1,
+     0.06
+    ],
+    "kind": "ellipse"
+   },
+   "material": {
+    "ramp": "leaf",
+    "body": 1,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bfl2",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.3,
+     0,
+     0.12,
+     0.06
+    ],
+    "kind": "ellipse"
+   },
+   "material": {
+    "ramp": "leaf",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bfl3",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.61,
+     0.03,
+     0.11,
+     0.06
+    ],
+    "kind": "ellipse"
+   },
+   "material": {
+    "ramp": "leaf",
+    "body": 1,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bfl4",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.84,
+     0.01,
+     0.1,
+     0.06
+    ],
+    "kind": "ellipse"
+   },
+   "material": {
+    "ramp": "leaf",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bn1",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.13,
+     0,
+     0.022,
+     1
+    ]
+   },
+   "material": {
+    "ramp": "bambNear",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bn2",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.41,
+     0,
+     0.026,
+     1
+    ]
+   },
+   "material": {
+    "ramp": "bambNear",
+    "body": 3,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bn3",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.72,
+     0,
+     0.02,
+     1
+    ]
+   },
+   "material": {
+    "ramp": "bambNear",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bn4",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.91,
+     0,
+     0.024,
+     1
+    ]
+   },
+   "material": {
+    "ramp": "bambNear",
+    "body": 3,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bnl1",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.09,
+     0.06,
+     0.14,
+     0.075
+    ],
+    "kind": "ellipse"
+   },
+   "material": {
+    "ramp": "leaf",
+    "body": 3,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bnl2",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.38,
+     0.02,
+     0.16,
+     0.075
+    ],
+    "kind": "ellipse"
+   },
+   "material": {
+    "ramp": "leaf",
+    "body": 3,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "bnl3",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.68,
+     0.04,
+     0.15,
+     0.075
+    ],
+    "kind": "ellipse"
+   },
+   "material": {
+    "ramp": "leaf",
+    "body": 4,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "floor",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0,
+     0.8333,
+     1,
+     0.1667
+    ]
+   },
+   "material": {
+    "ramp": "earth",
+    "body": 2,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "rockA",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.04,
+     0.75,
+     0.17,
+     0.0833
+    ]
+   },
+   "material": {
+    "ramp": "rock",
+    "body": 2,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "rockB",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0,
+     0.6667,
+     0.12,
+     0.0833
+    ]
+   },
+   "material": {
+    "ramp": "rock",
+    "body": 1,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "shrineBase",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.74,
+     0.7778,
+     0.26,
+     0.0556
+    ]
+   },
+   "material": {
+    "ramp": "rock",
+    "body": 3,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "shrineRoof",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.76,
+     0.6222,
+     0.24,
+     0.03
+    ]
+   },
+   "material": {
+    "ramp": "wood",
+    "body": 3,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "shrinePostL",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.775,
+     0.6522,
+     0.018,
+     0.1256
+    ]
+   },
+   "material": {
+    "ramp": "wood",
+    "body": 2,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "shrinePostR",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.947,
+     0.6522,
+     0.018,
+     0.1256
+    ]
+   },
+   "material": {
+    "ramp": "wood",
+    "body": 2,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "stoneLantern",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.645,
+     0.7722,
+     0.03,
+     0.0611
+    ]
+   },
+   "material": {
+    "ramp": "rock",
+    "body": 4,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "lanternGlow",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.6495,
+     0.7472,
+     0.021,
+     0.014
+    ]
+   },
+   "material": {
+    "ramp": "sunWarm",
+    "body": 4,
+    "emis": 100,
+    "cast": "none"
+   },
+   "role": "light"
+  }
+ ],
+ "light": {
+  "key": {
+   "azimuth": 132,
+   "elevation": 38,
+   "behind": false,
+   "color": 16771520,
+   "intensity": 1
+  },
+  "fill": {
+   "near": 0.3,
+   "far": 0.4
+  },
+  "haze": {
+   "color": 10334376,
+   "from": 0.1,
+   "to": 0.3
+  },
+  "lamps": [
+   {
+    "x": 0.66,
+    "y": 0.754,
+    "plane": "play",
+    "color": 16766026,
+    "radius": 0.12
+   }
+  ],
+  "mirrors": []
+ },
+ "motion": [],
+ "regions": [
+  {
+   "name": "sky",
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "shape": "sky"
+  },
+  {
+   "name": "ground",
+   "box": [
+    0,
+    0.8333,
+    1,
+    0.1667
+   ],
+   "shape": "floor"
+  },
+  {
+   "name": "shrine",
+   "box": [
+    0.76,
+    0.6222,
+    0.24,
+    0.03
+   ],
+   "shape": "shrineRoof"
+  },
+  {
+   "name": "boulder",
+   "box": [
+    0.04,
+    0.75,
+    0.17,
+    0.0833
+   ],
+   "shape": "rockA"
+  }
+ ]
+}

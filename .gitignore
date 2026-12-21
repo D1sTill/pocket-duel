@@ -1,0 +1,14 @@
+# Godot 4 导入/编辑器缓存（克隆后打开工程会自动重建）
+.godot/
+
+# 导出产物（44 MB APK，用 README 里的命令重新导出）
+build/
+
+# 第三方浅克隆：pixelfx 特效库（自带 .git，上游 patch-gg/pixelfx）；
+# 本游戏用到的特效图集已提交在 art/fx/pixelfx/
+tools/pixelfx/
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store

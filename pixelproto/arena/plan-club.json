@@ -1,0 +1,606 @@
+{
+ "version": 1,
+ "size": [
+  640,
+  360
+ ],
+ "scene": [
+  640,
+  360
+ ],
+ "seed": 23,
+ "tones": "local",
+ "start": [
+  0.5,
+  0.8
+ ],
+ "palette": {
+  "ramps": {
+   "voidD": [
+    263178,
+    460814,
+    724244,
+    1053209,
+    1448484
+   ],
+   "brick": [
+    525834,
+    1051923,
+    1512217,
+    1972769,
+    2630441
+   ],
+   "floorC": [
+    2761504,
+    4865075,
+    7034439,
+    9270110,
+    11572601
+   ],
+   "cage": [
+    657932,
+    1184276,
+    1776415,
+    2500139,
+    3816001
+   ],
+   "warm": [
+    1182724,
+    3086856,
+    6042640,
+    10380320,
+    15178306
+   ],
+   "crowd": [
+    1776934,
+    2830141,
+    4014934,
+    5397104
+   ],
+   "canvas": [
+    1578516,
+    2104602,
+    2762274,
+    3551272,
+    4801337
+   ]
+  }
+ },
+ "planes": [
+  {
+   "name": "play",
+   "depth": 0,
+   "value": [
+    34,
+    96
+   ]
+  },
+  {
+   "name": "bg1",
+   "depth": 0.5,
+   "value": [
+    22,
+    62
+   ]
+  },
+  {
+   "name": "bg2",
+   "depth": 0.75,
+   "value": [
+    14,
+    42
+   ]
+  },
+  {
+   "name": "sky",
+   "depth": 1,
+   "value": [
+    8,
+    24
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "id": "void",
+   "plane": "sky",
+   "shape": {
+    "box": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "material": {
+    "ramp": "voidD",
+    "body": 1,
+    "cast": "none"
+   },
+   "role": "mass"
+  },
+  {
+   "id": "backWall",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0,
+     0.26,
+     1,
+     0.7
+    ]
+   },
+   "material": {
+    "ramp": "brick",
+    "body": 1,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "pillar1",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.06,
+     0.18,
+     0.035,
+     0.82
+    ]
+   },
+   "material": {
+    "ramp": "brick",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "pillar2",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.37,
+     0.18,
+     0.035,
+     0.82
+    ]
+   },
+   "material": {
+    "ramp": "brick",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "pillar3",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.68,
+     0.18,
+     0.035,
+     0.82
+    ]
+   },
+   "material": {
+    "ramp": "brick",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "pillar4",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.93,
+     0.18,
+     0.035,
+     0.82
+    ]
+   },
+   "material": {
+    "ramp": "brick",
+    "body": 2,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "railing",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.02,
+     0.585,
+     0.96,
+     0.008
+    ]
+   },
+   "material": {
+    "ramp": "cage",
+    "body": 3,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "railing2",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.02,
+     0.565,
+     0.96,
+     0.006
+    ]
+   },
+   "material": {
+    "ramp": "cage",
+    "body": 4,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "floor",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0,
+     0.8333,
+     1,
+     0.1667
+    ]
+   },
+   "material": {
+    "ramp": "floorC",
+    "body": 2,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "ringApron",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.22,
+     0.7889,
+     0.56,
+     0.0444
+    ]
+   },
+   "material": {
+    "ramp": "canvas",
+    "body": 3,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "cratesL",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.02,
+     0.72,
+     0.14,
+     0.1133
+    ]
+   },
+   "material": {
+    "ramp": "canvas",
+    "body": 2,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "catwalkR",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.8,
+     0.6444,
+     0.2,
+     0.025
+    ]
+   },
+   "material": {
+    "ramp": "cage",
+    "body": 2,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "catPost",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.955,
+     0.6694,
+     0.02,
+     0.1639
+    ]
+   },
+   "material": {
+    "ramp": "cage",
+    "body": 1,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "loftR",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.86,
+     0.5611,
+     0.14,
+     0.0833
+    ]
+   },
+   "material": {
+    "ramp": "canvas",
+    "body": 1,
+    "cast": "slab"
+   }
+  },
+  {
+   "id": "lampMain",
+   "plane": "play",
+   "shape": {
+    "box": [
+     0.497,
+     0.415,
+     0.016,
+     0.018
+    ]
+   },
+   "material": {
+    "ramp": "warm",
+    "body": 4,
+    "emis": 125,
+    "cast": "none"
+   },
+   "role": "light"
+  },
+  {
+   "id": "lampL",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.155,
+     0.5,
+     0.012,
+     0.014
+    ]
+   },
+   "material": {
+    "ramp": "warm",
+    "body": 4,
+    "emis": 105,
+    "cast": "none"
+   },
+   "role": "light"
+  },
+  {
+   "id": "lampR",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.865,
+     0.475,
+     0.012,
+     0.014
+    ]
+   },
+   "material": {
+    "ramp": "warm",
+    "body": 4,
+    "emis": 105,
+    "cast": "none"
+   },
+   "role": "light"
+  },
+  {
+   "id": "truss",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.02,
+     0.34,
+     0.96,
+     0.012
+    ]
+   },
+   "material": {
+    "ramp": "cage",
+    "body": 3,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "trussGlow",
+   "plane": "bg1",
+   "shape": {
+    "box": [
+     0.02,
+     0.352,
+     0.96,
+     0.004
+    ]
+   },
+   "material": {
+    "ramp": "warm",
+    "body": 1,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "ceilingA",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.24,
+     0.2,
+     0.014,
+     0.012
+    ]
+   },
+   "material": {
+    "ramp": "warm",
+    "body": 4,
+    "emis": 100,
+    "cast": "none"
+   },
+   "role": "light"
+  },
+  {
+   "id": "ceilingAWire",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.246,
+     0,
+     0.002,
+     0.2
+    ]
+   },
+   "material": {
+    "ramp": "cage",
+    "body": 1,
+    "cast": "none"
+   }
+  },
+  {
+   "id": "ceilingB",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.74,
+     0.24,
+     0.014,
+     0.012
+    ]
+   },
+   "material": {
+    "ramp": "warm",
+    "body": 4,
+    "emis": 100,
+    "cast": "none"
+   },
+   "role": "light"
+  },
+  {
+   "id": "ceilingBWire",
+   "plane": "bg2",
+   "shape": {
+    "box": [
+     0.746,
+     0,
+     0.002,
+     0.24
+    ]
+   },
+   "material": {
+    "ramp": "cage",
+    "body": 1,
+    "cast": "none"
+   }
+  }
+ ],
+ "light": {
+  "key": {
+   "azimuth": 90,
+   "elevation": 70,
+   "behind": false,
+   "color": 16770228,
+   "intensity": 1.05
+  },
+  "fill": {
+   "near": 0.5,
+   "far": 0.6
+  },
+  "haze": {
+   "color": 1314840,
+   "from": 0.04,
+   "to": 0.16
+  },
+  "lamps": [
+   {
+    "x": 0.505,
+    "y": 0.424,
+    "plane": "play",
+    "color": 16755370,
+    "radius": 0.3
+   },
+   {
+    "x": 0.161,
+    "y": 0.507,
+    "plane": "bg1",
+    "color": 16746026,
+    "radius": 0.13
+   },
+   {
+    "x": 0.871,
+    "y": 0.482,
+    "plane": "bg1",
+    "color": 16746026,
+    "radius": 0.13
+   },
+   {
+    "x": 0.247,
+    "y": 0.20600000000000002,
+    "plane": "bg2",
+    "color": 16757850,
+    "radius": 0.2
+   },
+   {
+    "x": 0.747,
+    "y": 0.246,
+    "plane": "bg2",
+    "color": 16757850,
+    "radius": 0.2
+   }
+  ],
+  "mirrors": []
+ },
+ "motion": [],
+ "regions": [
+  {
+   "name": "void",
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "shape": "void"
+  },
+  {
+   "name": "back-wall",
+   "box": [
+    0,
+    0.3,
+    1,
+    0.7
+   ],
+   "shape": "backWall"
+  },
+  {
+   "name": "floor",
+   "box": [
+    0,
+    0.8333,
+    1,
+    0.1667
+   ],
+   "shape": "floor"
+  },
+  {
+   "name": "ring",
+   "box": [
+    0.22,
+    0.7889,
+    0.56,
+    0.0444
+   ],
+   "shape": "ringApron"
+  }
+ ]
+}
