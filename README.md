@@ -61,15 +61,20 @@ pocket-duel/
 ├─ export_presets.cfg       Android 导出预设（预设名 "Android"）
 ├─ icon.png                 512×512 启动图标（奶蛙 + 蓝红分割底）
 ├─ scenes/main.tscn         主场景
+├─ scenes/stage_tree.tscn   单人闯关关卡树
+├─ scenes/stage_play.tscn   单人教学 / Boss 战场景
 ├─ scripts/
 │  ├─ main.gd               两个 SubViewport 共享同一 World2D + 触控路由 + 调试分支
-│  ├─ core/                 sfx.gd  player_input.gd  ui_kit.gd
+│  ├─ core/                 sfx.gd  player_input.gd  ui_kit.gd  campaign.gd(通关存档)
+│  ├─ campaign/             stage_lessons.gd(3 关 16 课配置)  stage_play.gd(教学流程/敌人 AI/触控)
+│  │                        unlock_data.gd(角色解锁 + Boss 占位)  stage_tree_data.gd(关卡树节点)
 │  ├─ fight/                fight_world.gd(回合/选人/选图/判定/飞弹/特效)
 │  │                        fighter.gd(状态机 + 招式表 + 搓招 + 克制)
 │  │                        stage.gd stage_data.gd(自动生成) roster.gd(自动生成)
 │  │                        camera_rig.gd(各自镜头) ai.gd(人机)
 │  └─ ui/                   console.gd(掌机外壳 + 摇杆 + 按键 + 屏幕坐标换算)
 │                           hud.gd(小屏内 HUD / 菜单 / 选人 / 选图 / 连招表)
+│                           play_hud.gd(教学场景 HUD：胶囊 / 触控 / 结算)  stage_tree.gd(关卡树)
 ├─ art/
 │  ├─ chars/p1..p3/         sheet.png + config.json + portrait.png（奶蛙 / 苍雷 / 赤焰；portrait_src.png 是立绘原图）
 │  ├─ stages/               roof.png club.png bamboo.png（最终背景）
@@ -88,6 +93,11 @@ pocket-duel/
 菜单（A 双人 / B 人机 / C 连招表 / D 翻转 2P）→ 选角色（3 名）→ 选地图（3 张）→ 三局两胜。
 连招表由 `hud.gd` 画在每块小屏里（`FightWorld.combo_sheet_open` 控制开关），两屏各一份、各自朝向自己的玩家；
 打开期间菜单的 A / B / D 不响应。
+
+**单人闯关**（`scenes/stage_tree.tscn` → `scenes/stage_play.tscn`）：3 关 16 节课，每关「教学课 + 守关 Boss」，
+详见 [docs/单人闯关关卡设计.md](docs/单人闯关关卡设计.md)。双人对战的角色靠通关单人闯关解锁：
+奶蛙初始可用，通关天台解锁苍雷、通关地下拳馆解锁赤焰；3 位关卡 Boss（铁桩 / 黑曜 / 青岚）先在选人界面下方占位，
+暂不可选，后续补齐图集与招式后入池。通关进度存在 `user://campaign.cfg`（`scripts/core/campaign.gd`）。
 
 **地图规则**：双方各选一张。选不同则第 1 局用 1P 的、第 2 局用 2P 的，打到第 3 局从这两张里随机；选同一张则三局同图。
 
@@ -161,6 +171,13 @@ pocket-duel/
 | `PD_MAP=roof\|club\|bamboo` | 指定开局地图 |
 | `PD_CHAR=p1..p3` | 指定双方角色 |
 | `PD_SHOT_DIR` / `PD_FRAMES` | 截图目录 / 运行帧数 |
+| `PD_DEBUG=select` | 直接打开选人界面，第 60 帧截图 `select.png` 并退出（验证解锁卡片与 Boss 占位行） |
+| `PD_UNLOCK_ALL=1` | 双人对战全部角色视为已解锁（测双人流程 / 看全解锁选人界面） |
+| `PD_NO_SAVE=1` | 不写通关存档（测试用） |
+| `PD_TREE_AUTO=1` | 关卡树自动进入第 1 关 |
+| `PD_PLAY_STAGE=roof\|club\|bamboo` | 直升指定单人关卡（`res://scenes/stage_play.tscn`） |
+| `PD_PLAY_AUTO=1\|all` | 自动点胶囊并按脚本打完全部课（`all` 三关连打后退出） |
+| `PD_PLAY_LOG=1` | 打印教学战斗日志与 Boss 状态 |
 
 ## 特效（pixelfx）
 

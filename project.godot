@@ -11,15 +11,16 @@ config_version=5
 [application]
 
 config/name="Pocket Duel"
-config/icon="res://icon.png"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.08, 0.08, 0.11, 1)
 boot_splash/show_image=false
+config/icon="res://icon.png"
 
 [autoload]
 
 Sfx="*res://scripts/core/sfx.gd"
+Campaign="*res://scripts/core/campaign.gd"
 
 [display]
 
@@ -36,7 +37,7 @@ pointing/emulate_touch_from_mouse=true
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.06, 0.06, 0.08, 1)

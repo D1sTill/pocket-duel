@@ -277,43 +277,75 @@ func _menu_line(pos: Vector2, txt: String, fsize: int, col: Color) -> void:
 # ------------------------------------------------------------ 选角色
 func _draw_char_select(w: float) -> void:
 	draw_rect(Rect2(0, 0, size.x, size.y), Color(0.04, 0.05, 0.08, 0.9))
-	_text_shadow(Vector2(0, 34), "选择角色", 24, HORIZONTAL_ALIGNMENT_CENTER, w, Color("fff2c8"))
-	_text(Vector2(0, 54), "你是 %dP" % (me_idx + 1), 13, HORIZONTAL_ALIGNMENT_CENTER, w, _col(me_idx))
+	_text_shadow(Vector2(0, 30), "选择角色", 22, HORIZONTAL_ALIGNMENT_CENTER, w, Color("fff2c8"))
+	_text(Vector2(0, 46), "你是 %dP  ·  角色通关单人闯关后解锁" % (me_idx + 1), 12, HORIZONTAL_ALIGNMENT_CENTER, w, _col(me_idx))
 
 	var ids: Array = Roster.ORDER
 	var n := ids.size()
 	var cw := 150.0
 	var gap := 16.0
 	var x0 := (w - (cw * n + gap * (n - 1))) * 0.5
+	var y0 := 54.0
+	var ch := 142.0
+	var unlocked: Array = UnlockData.unlocked_fighters()
 	for i in n:
 		var cid := String(ids[i])
 		var cfg: Dictionary = Roster.CHARS[cid]
-		var r := Rect2(x0 + i * (cw + gap), 72.0, cw, 180.0)
+		var r := Rect2(x0 + i * (cw + gap), y0, cw, ch)
+		var is_unlocked: bool = unlocked.has(cid)
 		var mine: bool = world.sel_char[me_idx] == cid
 		var theirs: bool = world.sel_char[1 - me_idx] == cid
 		var accent: Color = cfg["accent"]
 		draw_rect(r, COL_PANEL)
-		draw_rect(Rect2(r.position, Vector2(r.size.x, 3.0)), accent)
+		draw_rect(Rect2(r.position, Vector2(r.size.x, 3.0)), accent if is_unlocked else Color(accent.r, accent.g, accent.b, 0.35))
 		# 头像：有人物立绘的用立绘，否则退回图集第 0 帧
-		var box := Rect2(r.position.x + (cw - 126.0) * 0.5, r.position.y + 10.0, 126.0, 126.0)
+		var box := Rect2(r.position.x + (cw - 90.0) * 0.5, r.position.y + 8.0, 90.0, 90.0)
 		var pt := _portrait(cid)
+		var tint_col := Color.WHITE if is_unlocked else Color(0.32, 0.37, 0.5, 1.0)
 		if pt != null:
-			draw_texture_rect(pt, box, false)
+			draw_texture_rect(pt, box, false, tint_col)
 		else:
 			var fsize: Vector2i = cfg["frame"]
-			draw_texture_rect_region(_sheet(cid), box, Rect2(0, 0, fsize.x, fsize.y))
-		_text(Vector2(r.position.x, r.position.y + 157.0), String(cfg["name"]),
-			17, HORIZONTAL_ALIGNMENT_CENTER, cw, Color.WHITE)
-		_text(Vector2(r.position.x, r.position.y + 174.0), _tag(mine, theirs),
-			12, HORIZONTAL_ALIGNMENT_CENTER, cw, _col(me_idx) if mine else _col(1 - me_idx))
-		if mine:
-			draw_rect(r.grow(3.0), _col(me_idx), false, 3.0)
-		elif theirs:
-			draw_rect(r.grow(2.0), _col(1 - me_idx), false, 1.5)
-	_text(Vector2(0, 276.0), "左右 选择     A 确认     B 撤销", 14, HORIZONTAL_ALIGNMENT_CENTER, w, Color(1, 1, 1, 0.8))
-	_text(Vector2(0, 300.0), _lock_line(), 13, HORIZONTAL_ALIGNMENT_CENTER, w, Color("ffd24a"))
-	_text(Vector2(0, 326.0), "键盘：1P A/D 移动 J 确认 K 撤销    2P ←/→ 移动 小键盘1 确认 小键盘2 撤销",
-		11, HORIZONTAL_ALIGNMENT_CENTER, w, Color(1, 1, 1, 0.5))
+			draw_texture_rect_region(_sheet(cid), box, Rect2(0, 0, fsize.x, fsize.y), tint_col)
+		_text(Vector2(r.position.x, r.position.y + 118.0), String(cfg["name"]),
+			16, HORIZONTAL_ALIGNMENT_CENTER, cw, Color.WHITE if is_unlocked else Color(0.62, 0.68, 0.8))
+		if is_unlocked:
+			_text(Vector2(r.position.x, r.position.y + 134.0), _tag(mine, theirs), 11,
+				HORIZONTAL_ALIGNMENT_CENTER, cw, _col(me_idx) if mine else (_col(1 - me_idx) if theirs else Color(1, 1, 1, 0.55)))
+			if mine:
+				draw_rect(r.grow(3.0), _col(me_idx), false, 3.0)
+			elif theirs:
+				draw_rect(r.grow(2.0), _col(1 - me_idx), false, 1.5)
+		else:
+			# 未解锁：压暗 + 锁提示
+			draw_rect(Rect2(r.position.x + 1.0, r.position.y + 3.0, r.size.x - 2.0, r.size.y - 4.0), Color(0.04, 0.05, 0.1, 0.45))
+			_text(Vector2(r.position.x, r.position.y + 134.0), UnlockData.unlock_hint(cid), 10,
+				HORIZONTAL_ALIGNMENT_CENTER, cw, Color(1, 0.74, 0.36, 0.95))
+
+	# 关卡 Boss 角色池（占位）
+	var bl := "关卡 Boss 角色池（占位，暂不可选）"
+	_text(Vector2(x0, 212.0), bl, 11, HORIZONTAL_ALIGNMENT_LEFT, w, Color(1, 1, 1, 0.55))
+	var bosses: Array = UnlockData.bosses()
+	var by := 218.0
+	var bh := 42.0
+	for i in bosses.size():
+		var e: Dictionary = bosses[i]
+		var cid2 := String(e["id"])
+		var r2 := Rect2(x0 + i * (cw + gap), by, cw, bh)
+		var ecol: Color = e.get("accent", Color(0.6, 0.8, 0.9))
+		var got: bool = UnlockData.is_unlocked(cid2)
+		draw_rect(r2, Color(0.07, 0.08, 0.13, 0.94))
+		draw_rect(r2, Color(ecol.r, ecol.g, ecol.b, 0.75 if got else 0.35), false, 1.5)
+		_text(Vector2(r2.position.x, r2.position.y + 17.0), "%s · BOSS" % String(e.get("name", "")), 13,
+			HORIZONTAL_ALIGNMENT_CENTER, cw, ecol if got else Color(ecol.r, ecol.g, ecol.b, 0.6))
+		var sub := "已加入 · 待补齐" if got else "%s后加入" % UnlockData.unlock_hint(cid2).trim_prefix("通关「").replace("」解锁", "")
+		_text(Vector2(r2.position.x, r2.position.y + 34.0), sub, 10, HORIZONTAL_ALIGNMENT_CENTER, cw,
+			Color(1, 1, 1, 0.65) if got else Color(1, 1, 1, 0.42))
+
+	_text(Vector2(0, 280.0), "左右 选择     A 确认     B 撤销", 13, HORIZONTAL_ALIGNMENT_CENTER, w, Color(1, 1, 1, 0.8))
+	_text(Vector2(0, 300.0), _lock_line(), 12, HORIZONTAL_ALIGNMENT_CENTER, w, Color("ffd24a"))
+	_text(Vector2(0, 318.0), "键盘：1P A/D 移动 J 确认 K 撤销    2P ←/→ 移动 小键盘1 确认 小键盘2 撤销",
+		10, HORIZONTAL_ALIGNMENT_CENTER, w, Color(1, 1, 1, 0.5))
 
 
 func _tag(mine: bool, theirs: bool) -> String:

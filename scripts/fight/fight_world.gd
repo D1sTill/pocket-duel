@@ -54,6 +54,10 @@ var message := ""
 var sub_message := ""
 ## 首页按 C 唤出的连招表（每块小屏各画一份）；打开时菜单的 A / B / D 全部失效
 var combo_sheet_open := false
+## 新手教学关（StagePlay）接管回合流程：FIGHT 阶段不再自己计时 / 判负，胜负由教学脚本判定
+var tutorial_mode := false
+## 命中日志（教学关判定教学目标用）：每次 _apply_hit 结算成功（hit / counter / block）追加一条
+var hit_log: Array = []
 var p2_flipped := true
 ## 选人 / 选图状态
 var sel_char := ["p1", "p2"]
@@ -131,11 +135,12 @@ func reset_positions() -> void:
 		c.snap()
 
 
-## 进入选人界面
+## 进入选人界面（双人对战角色按单人闯关进度解锁，见 UnlockData）
 func open_select(m: int) -> void:
 	mode = m
 	locked = [false, false]
-	sel_char = [Roster.ORDER[0], Roster.ORDER[mini(1, Roster.ORDER.size() - 1)]]
+	var avail: Array = UnlockData.unlocked_fighters()
+	sel_char = [String(avail[0]), String(avail[mini(1, avail.size() - 1)])]
 	sel_map = [StageData.ORDER[0], StageData.ORDER[0]]
 	phase = Phase.SELECT_CHAR
 	phase_time = 0.0
@@ -290,7 +295,7 @@ func _cycle(arr: Array, cur: String, dir: int) -> String:
 func _select_tick(delta: float) -> void:
 	phase_time += delta
 	var is_char := phase == Phase.SELECT_CHAR
-	var options: Array = Roster.ORDER if is_char else StageData.ORDER
+	var options: Array = UnlockData.unlocked_fighters() if is_char else StageData.ORDER
 	var sel: Array = sel_char if is_char else sel_map
 	for i in 2:
 		var inp := inputs[i]
@@ -353,6 +358,8 @@ func _phase(delta: float) -> void:
 				fight_active = true
 				message = ""
 		Phase.FIGHT:
+			if tutorial_mode:
+				return
 			timer -= delta
 			if timer <= 0.0:
 				timer = 0.0
@@ -437,6 +444,11 @@ func _apply_hit(attacker: Fighter, def: Fighter, atk: Dictionary, from_x: float,
 	if debug_log:
 		print("[hit] atk=%s res=%s def_hp=%.0f combo=%d" % [String(atk.get("name", "?")), res, def.hp, attacker.combo])
 	var heavy: bool = atk.get("heavy", false)
+	# 教学关判定用的命中日志（只留最近 256 条）
+	if hit_log.size() >= 256:
+		hit_log.pop_front()
+	hit_log.append({"t": time, "attacker": attacker.player_index, "name": String(atk.get("name", "")),
+		"res": res, "combo": attacker.combo, "heavy": heavy, "def_crouch": def.crouching, "hp": def.hp})
 	if res == "block":
 		# flip = 攻击者面朝左。护盾图集默认罩在角色右侧（防来自右边的攻击），所以要取反才朝向攻击者
 		spawn_fx(fx_pos, "block", not flip)

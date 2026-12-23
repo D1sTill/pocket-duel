@@ -133,12 +133,22 @@ func _ready() -> void:
 	elif _dbg == "combo":
 		# 验证分屏连招表：开场就打开，第 200 帧模拟点 1P 小屏右上角的 × 关闭
 		world.set_combo_sheet(true)
+	elif _dbg == "select":
+		# 验证选人界面：角色解锁 / 未解锁卡片 + 关卡 Boss 占位行（第 50 帧截图退出）
+		world.open_select(0)
 
 
 func _process(_delta: float) -> void:
 	if _dbg == "" or _dbg_dir == "":
 		return
 	_dbg_frames += 1
+	if _dbg == "select":
+		if _dbg_frames == 60:
+			var img := get_viewport().get_texture().get_image()
+			img.save_png("%s/select.png" % _dbg_dir)
+			print("[select] saved; sel_char=%s unlocked=%s" % [str(world.sel_char), str(UnlockData.unlocked_fighters())])
+			get_tree().quit()
+		return
 	if _dbg == "flow":
 		if world.phase != _flow_phase:
 			_flow_phase = world.phase
